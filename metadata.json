@@ -1,0 +1,8 @@
+{
+  "name": "Remix Saint Seiya: Cosmos Clash",
+  "description": "2D Street Fighter-style fighting game featuring Pegasus Seiya and Dragon Shiryu in the Sanctuary Gold Temple.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

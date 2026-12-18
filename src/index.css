@@ -1,0 +1,515 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06080f;
+    color: #f8fafc;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-sanctuary {
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bannerSnapIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) translateY(-6px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.97) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bannerFightPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.42) skewX(-8deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.96) skewX(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) skewX(-8deg);
+  }
+}
+
+@keyframes cutInSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-28%) skewX(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-12deg);
+  }
+}
+
+@keyframes cutInSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(28%) skewX(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-12deg);
+  }
+}
+
+@keyframes cutInSweep {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-110%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+@keyframes cutInPortraitLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-42px) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cutInPortraitRight {
+  0% {
+    opacity: 0;
+    transform: translateX(42px) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes bannerKoImpact {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) skewX(-6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.94) skewX(-6deg);
+  }
+  72% {
+    transform: scale(1.03) skewX(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) skewX(-6deg);
+  }
+}
+
+@keyframes letterboxSnapTop {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes letterboxSnapBottom {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes cosmoMaxShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+@keyframes dangerBarPulse {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes speedLineScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(120px, 0, 0);
+  }
+}
+
+.animate-banner-snap {
+  will-change: transform, opacity;
+  animation: bannerSnapIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-banner-fight {
+  will-change: transform, opacity;
+  animation: bannerFightPop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-banner-ko {
+  will-change: transform, opacity;
+  animation: bannerKoImpact 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cutin-left {
+  will-change: transform, opacity;
+  animation: cutInSlideLeft 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cutin-right {
+  will-change: transform, opacity;
+  animation: cutInSlideRight 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cutin-portrait-left {
+  will-change: transform, opacity;
+  animation: cutInPortraitLeft 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cutin-portrait-right {
+  will-change: transform, opacity;
+  animation: cutInPortraitRight 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cutin-sweep {
+  will-change: transform, opacity;
+  animation: cutInSweep 440ms ease-out forwards;
+}
+
+.animate-letterbox-top {
+  will-change: transform;
+  animation: letterboxSnapTop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letterbox-bottom {
+  will-change: transform;
+  animation: letterboxSnapBottom 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cosmo-shimmer {
+  will-change: transform;
+  animation: cosmoMaxShimmer 1.45s ease-in-out infinite;
+}
+
+.animate-danger-pulse {
+  will-change: opacity;
+  animation: dangerBarPulse 0.9s ease-in-out infinite;
+}
+
+.animate-speedlines {
+  will-change: transform;
+  animation: speedLineScroll 0.28s linear infinite;
+}
+
+@keyframes awakeningSlashLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-34%) skewX(-14deg) scaleY(0.75);
+  }
+  42% {
+    opacity: 1;
+    transform: translateX(1.5%) skewX(-14deg) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-14deg) scaleY(1);
+  }
+}
+
+@keyframes awakeningSlashRight {
+  0% {
+    opacity: 0;
+    transform: translateX(34%) skewX(-14deg) scaleY(0.75);
+  }
+  42% {
+    opacity: 1;
+    transform: translateX(-1.5%) skewX(-14deg) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-14deg) scaleY(1);
+  }
+}
+
+@keyframes awakeningTextFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes awakeningAuraPulse {
+  0%, 100% {
+    opacity: 0.84;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+.animate-awakening-left {
+  will-change: transform, opacity;
+  animation: awakeningSlashLeft 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-awakening-right {
+  will-change: transform, opacity;
+  animation: awakeningSlashRight 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-awakening-text {
+  will-change: transform, opacity;
+  animation: awakeningTextFlash 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-awakening-aura {
+  will-change: transform, opacity;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+  animation: awakeningAuraPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes nebulaOrbit {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes nebulaGlowPulse {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+.animate-nebula-orbit {
+  animation: nebulaOrbit 48s linear infinite;
+}
+
+.animate-nebula-pulse {
+  animation: nebulaGlowPulse 6s ease-in-out infinite;
+}
+
+@keyframes stageKenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes versusSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24%, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes versusSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(24%, 0, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes versusBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-12deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes versusProgressDrain {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes roundGemPop {
+  0% {
+    opacity: 0.4;
+    transform: scale(2.1) rotate(45deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.86) rotate(45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes lowHpVignette {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes roundBurstRing {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.25);
+  }
+}
+
+.animate-stage-kenburns {
+  will-change: transform;
+  animation: stageKenBurns 22s ease-in-out infinite;
+}
+
+.animate-versus-left {
+  will-change: transform, opacity;
+  animation: versusSlideLeft 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-versus-right {
+  will-change: transform, opacity;
+  animation: versusSlideRight 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-versus-badge {
+  will-change: transform, opacity;
+  animation: versusBadgePop 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-versus-progress {
+  will-change: transform;
+  transform-origin: left center;
+  animation: versusProgressDrain 2400ms linear forwards;
+}
+
+.animate-round-gem-pop {
+  will-change: transform, opacity;
+  animation: roundGemPop 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-low-hp-vignette {
+  will-change: opacity;
+  animation: lowHpVignette 1.1s ease-in-out infinite;
+}
+
+.animate-round-burst {
+  will-change: transform, opacity;
+  animation: roundBurstRing 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-banner-snap,
+  .animate-banner-fight,
+  .animate-banner-ko,
+  .animate-cutin-left,
+  .animate-cutin-right,
+  .animate-cutin-portrait-left,
+  .animate-cutin-portrait-right,
+  .animate-cutin-sweep,
+  .animate-letterbox-top,
+  .animate-letterbox-bottom,
+  .animate-cosmo-shimmer,
+  .animate-danger-pulse,
+  .animate-speedlines,
+  .animate-awakening-left,
+  .animate-awakening-right,
+  .animate-awakening-text,
+  .animate-awakening-aura,
+  .animate-nebula-orbit,
+  .animate-nebula-pulse,
+  .animate-stage-kenburns,
+  .animate-versus-left,
+  .animate-versus-right,
+  .animate-versus-badge,
+  .animate-versus-progress,
+  .animate-round-gem-pop,
+  .animate-low-hp-vignette,
+  .animate-round-burst {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
